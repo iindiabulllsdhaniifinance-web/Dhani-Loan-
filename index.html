@@ -1,187 +1,297 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Professional EMI Calculator</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #fce4ec, #f8bbd0);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        .calculator-card {
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(194, 24, 91, 0.15);
-            width: 100%;
-            max-width: 420px;
-            border: 1px solid #fce4ec;
-        }
-        h2 {
-            text-align: center;
-            color: #880e4f;
-            margin-bottom: 25px;
-            margin-top: 0;
-            font-size: 24px;
-            letter-spacing: 0.5px;
-        }
-        .input-group {
-            margin-bottom: 18px;
-        }
-        label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: #4a148c;
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #e0bee7;
-            border-radius: 8px;
-            font-size: 15px;
-            box-sizing: border-box;
-            background-color: #fafafa;
-            transition: all 0.3s ease;
-        }
-        input:focus {
-            border-color: #ad1457;
-            background-color: #fff;
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(173, 20, 87, 0.1);
-        }
-        .calc-btn {
-            width: 100%;
-            background-color: #25D366;
-            color: white;
-            border: none;
-            padding: 14px;
-            font-size: 16px;
-            font-weight: 600;
-            border-radius: 8px;
-            cursor: pointer;
-            margin-top: 10px;
-            transition: background 0.3s ease, transform 0.1s ease;
-            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
-        }
-        .calc-btn:hover {
-            background-color: #1ebe5d;
-        }
-        .calc-btn:active {
-            transform: scale(0.98);
-        }
-        .result-box {
-            margin-top: 22px;
-            background: #fdf2f8;
-            padding: 18px;
-            border-radius: 8px;
-            border-left: 5px solid #ad1457;
-            display: none;
-        }
-        .result-box p {
-            margin: 8px 0;
-            font-size: 15px;
-            color: #333;
-            display: flex;
-            justify-content: space-between;
-        }
-        .result-box span {
-            font-weight: bold;
-            color: #880e4f;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel - Upload Winner</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, 'Times New Roman', serif;
+      background: radial-gradient(circle at top, #7f1024, #3b050e);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 18px;
+    }
+    .card {
+      width: 100%;
+      max-width: 450px;
+      background: #fdf7e7;
+      border: 3px solid #d4af37;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    }
+    h2 { margin: 0 0 14px; text-align: center; color: #6b0f1a; }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4a2c0a;
+      margin: 10px 0 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #c59b27;
+      border-radius: 8px;
+      background: #fffdf8;
+      font-size: 15px;
+    }
+    .btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid #f0d77d;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #8e1427, #590814);
+      color: #fff6d6;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-blue { background: #0b3c6d; border-color: #60a5fa; color: #fff; }
+    .btn-gold { background: #f4b400; border-color: #eab308; color: #111; }
+    .msg { margin-top: 10px; font-size: 13px; text-align: center; font-weight: 700; color: #14532d; }
+    .err { color: #b91c1c; }
+    .link-box {
+      margin-top: 10px;
+      width: 100%;
+      font-size: 12px;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      word-break: break-all;
+    }
+    .list { margin-top: 16px; }
+    .item {
+      background: #fff;
+      border: 1px solid #e5d5a7;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .item-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .item-actions button {
+      flex: 1; padding: 6px; border: none; border-radius: 6px;
+      font-weight: 700; cursor: pointer; font-size: 12px;
+    }
+    .copy-btn { background: #f4b400; color: #111; }
+    .del-btn { background: #dc2626; color: #fff; }
+    .hidden { display: none; }
+  </style>
 </head>
 <body>
-
-<div class="calculator-card">
-    <h2>EMI Calculator</h2>
-    
-    <div class="input-group">
-        <label>Customer Name</label>
-        <input type="text" id="custName" placeholder="Enter your name">
+  <div class="card">
+    <div id="loginView">
+      <h2>Admin Login</h2>
+      <label for="loginPass">Enter Result Password</label>
+      <input id="loginPass" type="password" placeholder="8574" />
+      <button id="loginBtn" class="btn" type="button">UPLOAD TO WINNER</button>
+      <div id="loginMsg" class="msg err"></div>
     </div>
 
-    <div class="input-group">
-        <label>Mobile Number</label>
-        <input type="tel" id="custMobile" placeholder="Enter 10-digit mobile number">
+    <div id="panelView" class="hidden">
+      <h2>Upload to Result</h2>
+
+      <label for="wName">Name</label>
+      <input id="wName" type="text" placeholder="e.g. Naveen Kumar" />
+
+      <label for="wMobile">Mobile</label>
+      <input id="wMobile" type="tel" placeholder="e.g. 9296841741" />
+
+      <label for="wTicket">Ticket</label>
+      <input id="wTicket" type="text" placeholder="e.g. KL939808" />
+
+      <label for="wAmount">Amount</label>
+      <input id="wAmount" type="text" placeholder="e.g. 12 Lakh" />
+
+      <label for="wPosition">Position</label>
+      <select id="wPosition">
+        <option value="1st Winner">1st Winner</option>
+        <option value="2nd Winner">2nd Winner</option>
+        <option value="3rd Winner">3rd Winner</option>
+        <option value="4th Winner">4th Winner</option>
+        <option value="5th Winner" selected>5th Winner</option>
+      </select>
+
+      <label for="wLiveTime">Live Time / Date</label>
+      <input id="wLiveTime" type="text" placeholder="e.g. 26/12/2026 03:00 PM" />
+
+      <label for="wPass">Password</label>
+      <input id="wPass" type="password" placeholder="8574" />
+
+      <button id="uploadBtn" class="btn" type="button">UPLOAD TO WINNER</button>
+      <button id="copyAllBtn" class="btn btn-blue" type="button">Copy Shareable Result Link</button>
+      <button id="openResultBtn" class="btn btn-gold" type="button">Open Result Page (Synced)</button>
+
+      <div id="panelMsg" class="msg"></div>
+      <div id="sharePreview" class="link-box hidden"></div>
+      <div class="list" id="winnerList"></div>
     </div>
+  </div>
 
-    <div class="input-group">
-        <label>Loan Amount (₹)</label>
-        <input type="number" id="loanAmount" placeholder="Enter loan amount">
-    </div>
+  <script>
+    const PASS = '8574';
+    const STORAGE_KEY = 'lottery_winners_v1';
+    const CHANNEL_NAME = 'lottery_sync_channel';
+    const RESULT_URL = new URL('result.html', location.href).href;
+    const channel = ('BroadcastChannel' in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
 
-    <div class="input-group">
-        <label>Interest Rate (%)</label>
-        <input type="number" id="interestRate" value="5" disabled style="background-color: #f3e5f5; color: #6a1b9a; font-weight: bold;">
-    </div>
+    const cleanDigits = (v) => String(v || '').replace(/\D/g, '');
 
-    <div class="input-group">
-        <label>Repayment Time (Months)</label>
-        <input type="number" id="loanPeriod" placeholder="Enter months (e.g., 12)">
-    </div>
-
-    <button class="calc-btn" onclick="calculateEMIAndSend()">Calculate & Send to WhatsApp</button>
-
-    <div class="result-box" id="resultBox">
-        <p>Monthly EMI: <span id="resEMI">0</span></p>
-        <p>Total Interest: <span id="resInterest">0</span></p>
-        <p>Total Payment: <span id="resTotal">0</span></p>
-    </div>
-</div>
-
-<script>
-    function calculateEMIAndSend() {
-        const name = document.getElementById('custName').value.trim();
-        const mobile = document.getElementById('custMobile').value.trim();
-        const principal = parseFloat(document.getElementById('loanAmount').value);
-        const months = parseInt(document.getElementById('loanPeriod').value);
-        const interestRate = 5;
-
-        if (!name || !mobile || isNaN(principal) || isNaN(months) || principal <= 0 || months <= 0) {
-            alert('Please fill all fields correctly!');
-            return;
-        }
-
-        const monthlyRate = (interestRate / 12) / 100;
-        const emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1);
-        const totalPayment = emi * months;
-        const totalInterest = totalPayment - principal;
-
-        document.getElementById('resEMI').innerText = '₹ ' + emi.toFixed(2);
-        document.getElementById('resInterest').innerText = '₹ ' + totalInterest.toFixed(2);
-        document.getElementById('resTotal').innerText = '₹ ' + totalPayment.toFixed(2);
-        document.getElementById('resultBox').style.display = 'block';
-
-        // Aapka WhatsApp number set kar diya gaya hai (Country code 91 ke sath)
-        const ownerWhatsApp = "917320839652"; 
-
-        const message = `*New Loan Inquiry / Lead*%0A%0A` +
-                        `👤 *Name:* ${name}%0A` +
-                        `📱 *Mobile:* ${mobile}%0A` +
-                        `💰 *Loan Amount:* ₹${principal}%0A` +
-                        `📊 *Interest Rate:* ${interestRate}% (Fixed)%0A` +
-                        `⏱ *Repayment Time:* ${months} Months%0A` +
-                        `💵 *Calculated EMI:* ₹${emi.toFixed(2)} / month%0A` +
-                        `📊 *Total Payment:* ₹${totalPayment.toFixed(2)}`;
-
-        const whatsappURL = `https://wa.me/${ownerWhatsApp}?text=${message}`;
-
-        setTimeout(() => {
-            window.open(whatsappURL, '_blank');
-        }, 1000);
+    function encodeData(list) {
+      return encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(list)))));
     }
-</script>
 
+    function getWinners() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        return Array.isArray(raw) ? raw : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveWinners(list) {
+      const normalized = list.map(w => ({
+        name: String(w.name || '').trim(),
+        mobile: cleanDigits(w.mobile),
+        ticket: String(w.ticket || '').trim(),
+        amount: String(w.amount || '').trim(),
+        position: String(w.position || '5th Winner').trim(),
+        liveTime: String(w.liveTime || '').trim()
+      })).filter(w => w.mobile);
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+      if (channel) channel.postMessage({ type: 'SYNC_WINNERS', winners: normalized });
+      return normalized;
+    }
+
+    function buildShareLink(mobile) {
+      const list = getWinners();
+      const digits = cleanDigits(mobile);
+      const q = digits ? `?mobile=${encodeURIComponent(digits)}` : '';
+      return `${RESULT_URL}${q}#data=${encodeData(list)}`;
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      }
+    }
+
+    function showShareLink(link, statusText) {
+      const box = document.getElementById('sharePreview');
+      box.textContent = link;
+      box.classList.remove('hidden');
+      const msg = document.getElementById('panelMsg');
+      msg.className = 'msg';
+      msg.textContent = statusText;
+    }
+
+    function renderList() {
+      const list = getWinners();
+      const container = document.getElementById('winnerList');
+      container.innerHTML = '';
+
+      list.forEach((w, idx) => {
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = `
+          <div><b>${w.name}</b> (${w.mobile})</div>
+          <div>${w.position} • ${w.ticket} • ${w.amount}</div>
+          <div class="item-actions">
+            <button class="copy-btn" type="button" data-mobile="${w.mobile}">Copy Link</button>
+            <button class="del-btn" type="button" data-idx="${idx}">Delete</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      container.querySelectorAll('[data-mobile]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const link = buildShareLink(btn.dataset.mobile);
+          await copyText(link);
+          showShareLink(link, 'Customer link copied!');
+        });
+      });
+
+      container.querySelectorAll('[data-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const listNow = getWinners();
+          listNow.splice(Number(btn.dataset.idx), 1);
+          saveWinners(listNow);
+          renderList();
+        });
+      });
+    }
+
+    document.getElementById('loginBtn').addEventListener('click', () => {
+      if (document.getElementById('loginPass').value.trim() === PASS) {
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('panelView').classList.remove('hidden');
+        renderList();
+      } else {
+        document.getElementById('loginMsg').textContent = 'Wrong password! Use 8574.';
+      }
+    });
+
+    document.getElementById('uploadBtn').addEventListener('click', async () => {
+      const msg = document.getElementById('panelMsg');
+      const pass = document.getElementById('wPass').value.trim();
+      const name = document.getElementById('wName').value.trim();
+      const mobile = cleanDigits(document.getElementById('wMobile').value);
+      const ticket = document.getElementById('wTicket').value.trim();
+      const amount = document.getElementById('wAmount').value.trim();
+      const position = document.getElementById('wPosition').value;
+      const liveTime = document.getElementById('wLiveTime').value.trim();
+
+      if (pass !== PASS) {
+        msg.className = 'msg err';
+        msg.textContent = 'Invalid password (8574).';
+        return;
+      }
+      if (!name || mobile.length < 10 || !ticket || !amount) {
+        msg.className = 'msg err';
+        msg.textContent = 'Name, 10-digit Mobile, Ticket, and Amount are required.';
+        return;
+      }
+
+      const updated = getWinners().filter(w => cleanDigits(w.mobile) !== mobile);
+      updated.unshift({ name, mobile, ticket, amount, position, liveTime });
+      saveWinners(updated);
+      renderList();
+
+      const link = buildShareLink(mobile);
+      await copyText(link);
+      showShareLink(link, `Uploaded ${mobile} & copied synced link!`);
+    });
+
+    document.getElementById('copyAllBtn').addEventListener('click', async () => {
+      const link = buildShareLink('');
+      await copyText(link);
+      showShareLink(link, 'Shareable result link copied!');
+    });
+
+    document.getElementById('openResultBtn').addEventListener('click', () => {
+      const mobile = cleanDigits(document.getElementById('wMobile').value);
+      window.open(buildShareLink(mobile), '_blank', 'noopener,noreferrer');
+    });
+  </script>
 </body>
 </html>
